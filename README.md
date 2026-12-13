@@ -23,6 +23,14 @@ SnowTale for Windows 是一个桌面飘雪与圣诞主题应用：雪花覆盖�
 | --- | --- | --- |
 | ![快捷操作与系统设置](preview/panel-bottom.png) | ![较亮的彩灯效果](preview/lights-150.png) | ![较暗的彩灯效果](preview/lights-30.png) |
 
+## 实际桌面效果
+
+两张实机截图中的天气城市名称已打码。
+
+| 桌面飘雪效果 | 圣诞老人送礼效果 |
+| --- | --- |
+| ![Windows 桌面飘雪效果，天气城市已打码](preview/desktop-snowtale-215711-redacted.png) | ![Windows 桌面圣诞老人送礼效果，天气城市已打码](preview/desktop-snowtale-215755-redacted.png) |
+
 ## 下载
 
 **系统要求：Windows 10 / 11 x64。** 从 [GitHub Releases](https://github.com/ww5803132-code/snowtale-windows/releases/latest) 下载：
