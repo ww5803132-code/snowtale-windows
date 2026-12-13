@@ -1,0 +1,112 @@
+{
+  "name": "snowtale-windows",
+  "productName": "SnowTale",
+  "version": "1.6.0",
+  "description": "SnowTale for Windows — 桌面飘雪 / 桌面伙伴 / 圣诞八音盒（macOS 版 SnowTale 的 Windows 移植）",
+  "main": "src/main.js",
+  "author": {
+    "name": "AirFox",
+    "url": "https://github.com/ww5803132-code"
+  },
+  "contributors": [
+    {
+      "name": "zeyu-snowtale (original macOS project)",
+      "url": "https://github.com/zeyu-snowtale"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ww5803132-code/snowtale-windows.git"
+  },
+  "homepage": "https://github.com/ww5803132-code/snowtale-windows#readme",
+  "bugs": {
+    "url": "https://github.com/ww5803132-code/snowtale-windows/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.js",
+    "pack:dir": "electron-builder --win --dir --x64",
+    "dist": "electron-builder --win nsis portable --x64",
+    "capture": "electron scripts/capture.js",
+    "verify": "electron scripts/check-credit.js",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.snowtale.desktop",
+    "productName": "SnowTale",
+    "copyright": "MIT License · SnowTale — original macOS project by zeyu-snowtale, Windows port by AirFox",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE",
+      "README.md"
+    ],
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": [
+          "**/*",
+          "!AppIcon.icns"
+        ]
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "README.md",
+        "to": "README.md"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SnowTale",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "artifactName": "SnowTale-Setup-${version}-x64.${ext}",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+    "portable": {
+      "artifactName": "SnowTale-${version}-portable.${ext}",
+      "requestExecutionLevel": "user"
+    },
+    "publish": null
+  }
+}

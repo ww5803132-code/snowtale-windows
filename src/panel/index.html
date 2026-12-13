@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>SnowTale 控制面板</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="panel" id="panel">
+    <header class="bar">
+      <div class="brand">
+        <span class="flake">❄︎</span>
+        <span>SnowTale</span>
+        <span class="ver">1.6.0 · Windows</span>
+      </div>
+      <div class="bar-actions">
+        <button class="icon" id="pin" title="固定面板">📌</button>
+        <button class="icon" id="close" title="收起（Esc）">✕</button>
+      </div>
+    </header>
+
+    <div class="subbar">
+      原作者 <span class="link" id="credit-author">zeyu-snowtale</span> · Windows 移植
+      <b>AirFox</b> <span class="link" id="credit-porter">@ww5803132-code</span>
+    </div>
+
+    <main class="scroll">
+      <section class="card">
+        <h2>雪花天气</h2>
+        <label class="row">
+          <span>下雪强度</span>
+          <output id="o-intensity">320</output>
+        </label>
+        <input type="range" id="s-intensity" min="0" max="950" step="10" />
+
+        <label class="row">
+          <span>雪花大小</span>
+          <output id="o-size">1.0×</output>
+        </label>
+        <input type="range" id="s-size" min="0.4" max="2.2" step="0.05" />
+
+        <label class="row">
+          <span>风向</span>
+          <output id="o-wind">0.15</output>
+        </label>
+        <input type="range" id="s-wind" min="-1" max="1" step="0.05" />
+
+        <label class="row">
+          <span>积雪厚度</span>
+          <output id="o-pile">1.0×</output>
+        </label>
+        <input type="range" id="s-pile" min="0.2" max="2" step="0.05" />
+      </section>
+
+      <section class="card">
+        <h2>节日装饰</h2>
+        <div class="switch-row">
+          <span>彩灯串</span>
+          <input type="checkbox" class="switch" id="c-lights" />
+        </div>
+        <label class="row">
+          <span>彩灯亮度</span>
+          <output id="o-lightb">100%</output>
+        </label>
+        <input type="range" id="s-lightb" min="0" max="150" step="1" />
+        <label class="row">
+          <span>闪烁频率</span>
+          <output id="o-blink">1.00×</output>
+        </label>
+        <input type="range" id="s-blink" min="0" max="3" step="0.05" />
+        <label class="row small">
+          <span>配色</span>
+          <select id="s-palette">
+            <option value="0">暖红金</option>
+            <option value="1">蜜橘粉</option>
+            <option value="2">北欧蓝</option>
+            <option value="3">霓虹</option>
+          </select>
+        </label>
+        <div class="switch-row">
+          <span>圣诞树</span>
+          <input type="checkbox" class="switch" id="c-tree" />
+        </div>
+        <div class="switch-row">
+          <span>圣诞老人与驯鹿</span>
+          <input type="checkbox" class="switch" id="c-santa" />
+        </div>
+        <div class="switch-row">
+          <span>窗口顶部积雪</span>
+          <input type="checkbox" class="switch" id="c-windowSnow" />
+        </div>
+        <p class="hint">窗口顶积雪需要读取其它窗口位置，每 2.5 秒采样一次。</p>
+      </section>
+
+      <section class="card">
+        <h2>铲雪车</h2>
+        <div class="switch-row">
+          <span>自动出车</span>
+          <input type="checkbox" class="switch" id="c-plow" />
+        </div>
+        <label class="row">
+          <span>车速</span>
+          <output id="o-plowspeed">1.0×</output>
+        </label>
+        <input type="range" id="s-plowspeed" min="0.3" max="2.5" step="0.05" />
+        <label class="row small">
+          <span>涂装</span>
+          <select id="s-plowcolor">
+            <option value="classic">经典黄</option>
+            <option value="xmas">圣诞红</option>
+            <option value="gingerbread">姜饼糖</option>
+            <option value="ice">冰晶雪</option>
+          </select>
+        </label>
+        <div class="chips" id="plow-timer">
+          <button data-v="1">1 分钟</button>
+          <button data-v="3">3 分钟</button>
+          <button data-v="5">5 分钟</button>
+          <button data-v="10">10 分钟</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>桌面伙伴</h2>
+        <div class="pets" id="pets"></div>
+        <p class="hint">开启「交互模式」后可以拖拽伙伴、滚雪球；三颗雪球叠起来会变成小雪人。</p>
+      </section>
+
+      <section class="card">
+        <h2>圣诞八音盒</h2>
+        <div class="switch-row">
+          <span>播放音乐</span>
+          <input type="checkbox" class="switch" id="c-music" />
+        </div>
+        <label class="row small">
+          <span>曲目</span>
+          <select id="s-track"></select>
+        </label>
+        <label class="row">
+          <span>音量</span>
+          <output id="o-volume">55%</output>
+        </label>
+        <input type="range" id="s-volume" min="0" max="1" step="0.01" />
+        <button class="wide" id="import">导入本地音乐…</button>
+      </section>
+
+      <section class="card">
+        <h2>快捷操作</h2>
+        <div class="hotkeys" id="hotkeys"></div>
+        <button class="wide ghost" id="hotkey-reset">恢复默认快捷键</button>
+        <p class="hint" id="hotkey-tip">点击右侧按键框，再按下新的组合键（需含 Ctrl / Alt / Shift / Win，主键为字母、数字或 F1–F12）。</p>
+      </section>
+
+      <section class="card">
+        <h2>系统</h2>
+        <div class="switch-row">
+          <span>交互模式</span>
+          <input type="checkbox" class="switch" id="c-interact" />
+        </div>
+        <div class="switch-row">
+          <span>省电模式（30 FPS）</span>
+          <input type="checkbox" class="switch" id="c-powersave" />
+        </div>
+        <div class="switch-row">
+          <span>开机自启</span>
+          <input type="checkbox" class="switch" id="c-autostart" />
+        </div>
+        <button class="wide" id="saver">🎄 圣诞木屋屏保</button>
+        <button class="wide ghost" id="author">❄︎ 原作者 GitHub · @zeyu-snowtale</button>
+        <button class="wide ghost" id="porter">🦊 移植者 GitHub · AirFox</button>
+        <button class="wide ghost danger" id="quit">退出 SnowTale</button>
+      </section>
+    </main>
+  </div>
+  <script src="panel.js"></script>
+</body>
+</html>

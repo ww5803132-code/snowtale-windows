@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+dist/
+out/
+release/
+
+# 临时文件
+*.log
+npm-debug.log*
+yarn-error.log*
+*.tmp
+.tmp/
+.build-tools-temp/
+*.7z
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地设置（打包时不会用，仅开发调试）
+settings.local.json
