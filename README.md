@@ -11,6 +11,18 @@
 
 SnowTale for Windows 是一个桌面飘雪与圣诞主题应用：雪花覆盖在桌面窗口上，可滚雪球、布置桌面伙伴、使用圣诞木屋屏保并播放内置音乐。Windows 版由 AirFox 基于原作重新实现渲染层，使用 Electron 与 Canvas；它与 macOS 版观感对齐，但不是逐行等价移植。
 
+## 应用预览
+
+![桌面雪景、圣诞树、雪人和雪橇](preview/overlay-scene.png)
+
+| 桌面飘雪与伙伴 | 控制面板 | 圣诞木屋屏保 |
+| --- | --- | --- |
+| ![桌面飘雪与伙伴](preview/overlay.png) | ![SnowTale 控制面板](preview/panel.png) | ![圣诞木屋屏保](preview/screensaver.png) |
+
+| 快捷操作与系统设置 | 彩灯亮度 150% | 彩灯亮度 30% |
+| --- | --- | --- |
+| ![快捷操作与系统设置](preview/panel-bottom.png) | ![较亮的彩灯效果](preview/lights-150.png) | ![较暗的彩灯效果](preview/lights-30.png) |
+
 ## 下载
 
 **系统要求：Windows 10 / 11 x64。** 从 [GitHub Releases](https://github.com/ww5803132-code/snowtale-windows/releases/latest) 下载：
